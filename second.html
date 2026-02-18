@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Діана Кучеренко — Форми співпраці</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: #2a2a2a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ── LANGUAGE SWITCHER ── */
+        .lang-switcher {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            background: rgba(30,30,30,0.85);
+            border: 1px solid rgba(201,169,98,0.45);
+            border-radius: 50px;
+            padding: 4px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            gap: 2px;
+        }
+
+        .lang-btn {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.5);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            padding: 7px 14px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #c9a962, #a08339);
+            color: #000;
+            box-shadow: 0 2px 10px rgba(201,169,98,0.4);
+        }
+
+        .lang-btn:not(.active):hover { color: #c9a962; }
+
+        .container {
+            width: 92%;
+            max-width: 600px;
+            margin: 30px auto;
+            padding-top: 20px;
+        }
+
+        .section-block {
+            background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+            border: 1px solid rgba(201,169,98,0.3);
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-block::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, #c9a962, #8a7340);
+        }
+
+        .section-block h2 {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+            color: #c9a962;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-block p {
+            font-family: 'Jost', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 400;
+            color: #e0e0e0;
+        }
+
+        .section-block ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .section-block ul li {
+            font-family: 'Jost', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #e0e0e0;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 5px;
+        }
+
+        .section-block ul li::before {
+            content: '•';
+            color: #c9a962;
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .formats-section {
+            background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+            border: 2px solid #c9a962;
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .formats-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: #c9a962;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .formats-section p {
+            font-size: 15px;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+        }
+
+        .format-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .format-box {
+            background: rgba(201,169,98,0.1);
+            border: 1px solid rgba(201,169,98,0.5);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #c9a962;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .format-box:hover {
+            background: #c9a962;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+            border: 1px solid rgba(201,169,98,0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+            border: 2px solid #c9a962;
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin-bottom: 25px;
+        }
+
+        .form-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: #c9a962;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #e0e0e0;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(42,42,42,0.5);
+            border: 1px solid rgba(201,169,98,0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            font-family: 'Jost', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group select option { background: #3a3a3a; color: #fff; }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #c9a962;
+            box-shadow: 0 0 10px rgba(201,169,98,0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #c9a962, #a08339);
+            border: none;
+            border-radius: 50px;
+            color: #000;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(201,169,98,0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201,169,98,0.5);
+        }
+
+        .divider-dots {
+            text-align: center;
+            margin: -5px 0 20px;
+            color: #c9a962;
+            font-size: 16px;
+            letter-spacing: 8px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .social-footer {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0 60px;
+        }
+
+        .social-icon {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            text-decoration: none;
+            width: 55px; height: 55px;
+            border: 1px solid rgba(201,169,98,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: #c9a962;
+            border-color: #c9a962;
+            transform: translateY(-3px);
+        }
+
+        .social-icon svg { width: 24px; height: 24px; fill: #c9a962; transition: fill 0.3s ease; }
+        .social-icon:hover svg { fill: #000; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(201,169,98,0.2);
+            color: #888;
+            font-size: 12px;
+        }
+
+        footer span { color: #c9a962; }
+
+        @media (max-width: 400px) {
+            .section-block { padding: 25px 20px; }
+            .section-block h2 { font-size: 32px; }
+            .format-box { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LANGUAGE SWITCHER -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="uk">УКР</button>
+        <button class="lang-btn" data-lang="en">ENG</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Who it's for -->
+        <div class="section-block fade-in">
+            <h2>
+                <span data-uk>Кому підійде</span>
+                <span data-en style="display:none">Who it's for</span>
+            </h2>
+            <ul>
+                <li>
+                    <span data-uk>тим, хто хоче додатковий або основний дохід</span>
+                    <span data-en style="display:none">those who want extra or primary income</span>
+                </li>
+                <li>
+                    <span data-uk>мамам у декреті, які шукають гнучкий графік</span>
+                    <span data-en style="display:none">moms on maternity leave looking for flexible hours</span>
+                </li>
+                <li>
+                    <span data-uk>тим, хто втомився працювати «на когось» і хоче більше свободи</span>
+                    <span data-en style="display:none">those tired of working for someone else and wanting more freedom</span>
+                </li>
+                <li>
+                    <span data-uk>жінкам, які хочуть розкрити свій потенціал та зрости</span>
+                    <span data-en style="display:none">women who want to unlock their potential and grow</span>
+                </li>
+                <li>
+                    <span data-uk>тим, хто готовий розвиватися, навчатися та масштабуватися</span>
+                    <span data-en style="display:none">those ready to develop, learn and scale up</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="divider-dots">◆ ◆ ◆</div>
+
+        <!-- Formats -->
+        <div class="formats-section fade-in">
+            <h2>
+                <span data-uk>Формати співпраці</span>
+                <span data-en style="display:none">Collaboration formats</span>
+            </h2>
+            <p>
+                <span data-uk>Обери свій шлях:</span>
+                <span data-en style="display:none">Choose your path:</span>
+            </p>
+            <div class="format-boxes">
+                <div class="format-box">
+                    <span data-uk>Клієнт</span>
+                    <span data-en style="display:none">Client</span>
+                </div>
+                <div class="format-box">
+                    <span data-uk>VIP-Клієнт</span>
+                    <span data-en style="display:none">VIP Client</span>
+                </div>
+                <div class="format-box">
+                    <span data-uk>Бізнес-Партнер</span>
+                    <span data-en style="display:none">Business Partner</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final message -->
+        <div class="final-message fade-in">
+            <p>
+                <span data-uk>Тут починається твоя нова історія.<br>
+                Історія краси, впевненості та турботи про себе разом із LR.<br>
+                Обери якість, якій довіряють мільйони, і відкрий свою найкращу версію вже сьогодні.</span>
+                <span data-en style="display:none">This is where your new story begins.<br>
+                A story of beauty, confidence and self-care with LR.<br>
+                Choose the quality trusted by millions and discover your best self today.</span>
+            </p>
+        </div>
+
+        <div class="divider-dots">◆ ◆ ◆</div>
+
+        <!-- Form -->
+        <div class="form-section fade-in">
+            <h2>
+                <span data-uk>Заповніть анкету</span>
+                <span data-en style="display:none">Fill in the form</span>
+            </h2>
+            <form id="contactForm" action="https://formspree.io/f/xjgerwbj" method="POST">
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>1. Прізвище та ім'я:</span>
+                        <span data-en style="display:none">1. Full name:</span>
+                    </label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>2. Номер телефону:</span>
+                        <span data-en style="display:none">2. Phone number:</span>
+                    </label>
+                    <input type="tel" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>3. Електронна адреса:</span>
+                        <span data-en style="display:none">3. Email address:</span>
+                    </label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>4. Місце роботи / Посада:</span>
+                        <span data-en style="display:none">4. Workplace / Position:</span>
+                    </label>
+                    <input type="text" name="work">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>5. Додайте свій Instagram:</span>
+                        <span data-en style="display:none">5. Your Instagram:</span>
+                    </label>
+                    <input type="text" name="instagram">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>6. Поточний дохід (в місяць):</span>
+                        <span data-en style="display:none">6. Current income (per month):</span>
+                    </label>
+                    <input type="text" name="current_income">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>7. Бажаний дохід (в місяць):</span>
+                        <span data-en style="display:none">7. Desired income (per month):</span>
+                    </label>
+                    <input type="text" name="desired_income">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span data-uk>8. Скільки годин на день можете приділяти бізнесу в партнерстві з LR?</span>
+                        <span data-en style="display:none">8. How many hours a day can you dedicate to the LR business?</span>
+                    </label>
+                    <select name="hours" required>
+                        <option value="">
+                            <span data-uk>Оберіть варіант...</span>
+                            <span data-en>Choose an option...</span>
+                        </option>
+                        <option value="1-2" data-uk-text="1-2 години" data-en-text="1–2 hours">1-2 години</option>
+                        <option value="2-4" data-uk-text="2-4 години" data-en-text="2–4 hours">2-4 години</option>
+                        <option value="4-6" data-uk-text="4-6 годин" data-en-text="4–6 hours">4-6 годин</option>
+                        <option value="6+" data-uk-text="Більше 6 годин" data-en-text="More than 6 hours">Більше 6 годин</option>
+                        <option value="full" data-uk-text="Повна зайнятість" data-en-text="Full time">Повна зайнятість</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span data-uk>Надіслати анкету</span>
+                    <span data-en style="display:none">Submit the form</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="divider-dots">◆ ◆ ◆</div>
+
+        <div class="social-footer fade-in">
+            <a href="https://www.instagram.com/" class="social-icon" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://t.me/" class="social-icon" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.35-.99.53-1.41.52-.46-.01-1.35-.26-2.01-.48-.81-.27-1.45-.42-1.39-.88.03-.24.36-.49 1-.74 3.91-1.7 6.52-2.82 7.83-3.37 3.71-1.55 4.48-1.82 4.99-1.83.11 0 .36.03.52.16.14.11.18.26.19.38 0 .04.01.12 0 .19z"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 <span><span data-uk>Діана Кучеренко</span><span data-en style="display:none">Diana Kucherenko</span></span>.
+            <span data-uk>Всі права захищені.</span>
+            <span data-en style="display:none">All rights reserved.</span>
+        </p>
+    </footer>
+
+    <script>
+        /* ── Fade-in observer ── */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        /* ── Language switcher (shared via localStorage) ── */
+        function setLang(lang) {
+            localStorage.setItem('siteLang', lang);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            document.querySelectorAll('[data-uk]').forEach(el => {
+                el.style.display = lang === 'uk' ? '' : 'none';
+            });
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.style.display = lang === 'en' ? '' : 'none';
+            });
+
+            /* translate <select> options */
+            document.querySelectorAll('select option[data-uk-text]').forEach(opt => {
+                opt.textContent = lang === 'en' ? opt.dataset.enText : opt.dataset.ukText;
+            });
+
+            document.documentElement.lang = lang === 'uk' ? 'uk' : 'en';
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setLang(btn.dataset.lang));
+        });
+
+        /* Apply saved language on load */
+        const savedLang = localStorage.getItem('siteLang') || 'uk';
+        setLang(savedLang);
+
+        /* Form submit alert */
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', function() {
+            const lang = localStorage.getItem('siteLang') || 'uk';
+            setTimeout(() => {
+                alert(lang === 'en'
+                    ? 'Thank you! Your form has been submitted. I will contact you shortly.'
+                    : 'Дякую! Ваша анкета відправлена. Я зв\'яжусь з вами найближчим часом.');
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>
